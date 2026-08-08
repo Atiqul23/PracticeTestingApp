@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Dark counterpart of the launch theme, so the window background behind Compose does not
+         flash white before the dark color scheme is applied. -->
+    <style name="Theme.PracticeTestingApp" parent="android:Theme.Material.NoActionBar" />
+</resources>
