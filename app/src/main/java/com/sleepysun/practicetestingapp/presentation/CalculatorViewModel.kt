@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import com.sleepysun.practicetestingapp.domain.Calculator
 import com.sleepysun.practicetestingapp.domain.InputValidator
 import com.sleepysun.practicetestingapp.domain.ValidationResult
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,8 +17,12 @@ import kotlin.math.absoluteValue
  *
  * Both collaborators are constructor parameters so tests can pass fakes. Every update is
  * synchronous — no coroutine is launched — which keeps unit tests free of dispatcher setup.
+ *
+ * Hilt supplies the collaborators in the app; the constructor stays plain so JVM unit tests can
+ * still build one directly with hand-made fakes.
  */
-class CalculatorViewModel(
+@HiltViewModel
+class CalculatorViewModel @Inject constructor(
     private val calculator: Calculator,
     private val validator: InputValidator,
 ) : ViewModel() {

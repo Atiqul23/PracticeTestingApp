@@ -10,4 +10,12 @@ object CalculatorTestTags {
     const val CLEAR_BUTTON = "clear_button"
     const val RESULT_TEXT = "result_text"
     const val RESULT_CARD = "result_card"
+    const val HISTORY_BUTTON = "history_button"
+}
+
+/** Handles for the history destination, so navigation tests can assert where they landed. */
+object HistoryTestTags {
+    const val HISTORY_SCREEN = "history_screen"
+    const val HISTORY_LIST = "history_list"
+    const val BACK_BUTTON = "history_back_button"
 }

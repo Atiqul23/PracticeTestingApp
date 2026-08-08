@@ -1,5 +1,7 @@
 package com.sleepysun.practicetestingapp.domain
 
+import javax.inject.Inject
+
 /** Why a piece of user input could not be turned into a number. */
 sealed interface InputError {
     data object Empty : InputError
@@ -15,7 +17,7 @@ interface InputValidator {
     fun validate(input: String): ValidationResult
 }
 
-class RealInputValidator : InputValidator {
+class DefaultInputValidator @Inject constructor() : InputValidator {
     override fun validate(input: String): ValidationResult {
         val trimmed = input.trim()
         return when {

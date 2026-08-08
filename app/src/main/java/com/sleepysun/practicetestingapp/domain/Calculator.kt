@@ -1,5 +1,7 @@
 package com.sleepysun.practicetestingapp.domain
 
+import javax.inject.Inject
+
 /**
  * Arithmetic used by the calculator screen.
  *
@@ -10,6 +12,6 @@ interface Calculator {
     fun add(a: Double, b: Double): Double
 }
 
-class RealCalculator : Calculator {
+class DefaultCalculator @Inject constructor() : Calculator {
     override fun add(a: Double, b: Double): Double = a + b
 }

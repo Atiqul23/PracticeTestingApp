@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LooksOne
 import androidx.compose.material.icons.rounded.LooksTwo
 import androidx.compose.material3.Button
@@ -26,6 +27,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -61,6 +63,7 @@ import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.CALCULAT
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.CLEAR_BUTTON
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.FIRST_NUMBER_ERROR
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.FIRST_NUMBER_FIELD
+import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.HISTORY_BUTTON
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.RESULT_CARD
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.RESULT_TEXT
 import com.sleepysun.practicetestingapp.presentation.CalculatorTestTags.SECOND_NUMBER_ERROR
@@ -71,6 +74,7 @@ import com.sleepysun.practicetestingapp.ui.theme.PracticeTestingAppTheme
 @Composable
 fun CalculatorRoute(
     viewModel: CalculatorViewModel,
+    onHistoryClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -80,6 +84,7 @@ fun CalculatorRoute(
         onSecondNumberChange = viewModel::onSecondNumberChange,
         onCalculateClick = viewModel::onCalculateClick,
         onClearClick = viewModel::onClearClick,
+        onHistoryClick = onHistoryClick,
         modifier = modifier,
     )
 }
@@ -93,6 +98,7 @@ fun CalculatorScreen(
     onSecondNumberChange: (String) -> Unit,
     onCalculateClick: () -> Unit,
     onClearClick: () -> Unit,
+    onHistoryClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
@@ -103,7 +109,18 @@ fun CalculatorScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.calculator_title)) },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(),
+                colors = TopAppBarDefaults.topAppBarColors(),
+                actions = {
+                    IconButton(
+                        onClick = onHistoryClick,
+                        modifier = Modifier.testTag(HISTORY_BUTTON),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.History,
+                            contentDescription = stringResource(R.string.history_content_description),
+                        )
+                    }
+                },
             )
         },
     ) { innerPadding ->
@@ -308,6 +325,7 @@ private fun CalculatorScreenPreview() {
             onSecondNumberChange = {},
             onCalculateClick = {},
             onClearClick = {},
+            onHistoryClick = {},
         )
     }
 }
@@ -326,6 +344,7 @@ private fun CalculatorScreenErrorPreview() {
             onSecondNumberChange = {},
             onCalculateClick = {},
             onClearClick = {},
+            onHistoryClick = {},
         )
     }
 }

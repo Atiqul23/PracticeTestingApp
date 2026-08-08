@@ -11,4 +11,9 @@
     <string name="result_label">Result</string>
     <string name="error_empty">Enter a number</string>
     <string name="error_not_a_number">That\'s not a valid number</string>
+
+    <string name="history_title">History</string>
+    <string name="history_content_description">Show calculation history</string>
+    <string name="history_empty">No calculations yet</string>
+    <string name="back">Back</string>
 </resources>
