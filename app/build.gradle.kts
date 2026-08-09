@@ -74,6 +74,7 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.truth)
     androidTestImplementation(libs.androidx.junit)
     // Also on androidTest: TestNavHostController is driven through a Compose rule, which runs here.
     androidTestImplementation(libs.androidx.navigation.testing)
